@@ -1,0 +1,6 @@
+test_id,test_name,procedure,expected,actual,status,evidence_path,remediation_retest
+"T1","Split integrity","Intersect normalized text hashes across splits/domains.","No overlaps after documented exclusions.","","NOT RUN","",""
+"T2","Label semantics","Verify 0 negative and 1 positive in 5 source examples.","Correct mapping with explicit positive class for metric.","","NOT RUN","",""
+"T3","Preprocessing","Check trained vectorizer and threshold data provenance.","Fit train only; threshold validation only.","","NOT RUN","",""
+"T4","Metric check","Recompute confusion matrix and five predictions.","Counts and derived metrics agree.","","NOT RUN","",""
+"T5","Rerun","Repeat using frozen IDs/seed.","Same predictions or documented deterministic tolerance.","","NOT RUN","",""
