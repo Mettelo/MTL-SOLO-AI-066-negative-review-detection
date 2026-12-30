@@ -14,6 +14,13 @@ You will deliver a focused, reproducible prototype or analysis, not a production
 
 ## 2. Start here: get the data
 
+**Download first:** [Data download and access guide](data/DOWNLOAD_GUIDE.md) — direct file links, alternate publisher routes, exact file choices, large-file handling and first data check.
+
+- [UCI sentiment labelled sentences ZIP](https://archive.ics.uci.edu/static/public/331/sentiment%2Blabelled%2Bsentences.zip)
+- [UCI dataset card](https://archive.ics.uci.edu/dataset/331/sentiment%2Blabelled%2Bsentences)
+
+
+
 1. **[UCI Sentiment Labelled Sentences](https://archive.ics.uci.edu/dataset/331/sentiment%2Blabelled%2Bsentences)** — Select Download (82.2 KB) and extract sentiment labelled sentences/amazon_cells_labelled.txt and yelp_labelled.txt; tab-separated text and score, 0 negative, 1 positive. Read readme.txt.
    - Rights: CC BY 4.0 per UCI; cite Dimitrios Kotzias, DOI 10.24432/C57604; no raw review republication needed.
 
