@@ -30,3 +30,6 @@ submission/              # completed evidence index
 config/splits.csv: id,source,split,text_hash; evaluation/predictions.csv: id,domain,method,true_label,predicted_label,negative_score; outputs/metrics.csv and outputs/confusion_matrix.png (two domains).
 
 Use clear relative paths and preserve data licensing. Add files as you implement; placeholders are not completed work.
+
+
+The master also contains `project/PRACTICAL_WALKTHROUGH.md`, the recommended implementation pathway.

@@ -13,6 +13,28 @@ Read [README](../README.md), [business case](BUSINESS_CONTEXT.md) and [brief](PR
 
 Open actual files, compare headers to publisher notes, record grain/units and observed row counts in [source manifest](../data/metadata/SOURCE_MANIFEST.md). **Checkpoint:** Load each text file as two columns, verify label 0 is negative and calculate source/class counts.
 
+### Direct access and exact file selection
+
+- **[UCI Sentiment Labelled Sentences ZIP](https://archive.ics.uci.edu/static/public/331/sentiment%2Blabelled%2Bsentences.zip)** — Extract amazon_cells_labelled.txt and yelp_labelled.txt; do not mix IMDb.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
+## Practical tool instructions
+
+### Recommended starting choice
+Default: Amazon labelled sentences for 60/20/20 supervised split; Yelp external-only. Negative label = 0.
+
+### First five practical steps
+1. Install `pip install pandas scikit-learn matplotlib`. Unzip into data/raw. Use `pd.read_csv(path, sep='\t', header=None, names=['text','label'], quoting=3)` (verify encoding/rows). Print shape, `label.value_counts()` and nulls from both files.
+2. Normalize text for duplicate grouping (lowercase, whitespace), create stable hash IDs, audit conflicting label duplicates and exact cross-domain overlaps. Split Amazon by normalized group using fixed seed 42; ensure class counts; one unique normalized group may be deduplicated before stratified splitting, but log the removed records. Yelp excluded from fit and threshold.
+3. Use scikit-learn Pipeline with TfidfVectorizer + LogisticRegression. First train a DummyClassifier(strategy='most_frequent') and then model; fit on train only. Identify class 0 probability by `model.classes_`, not assumed column index. On validation choose threshold; record before tests. Negative class = 0.
+4. On Amazon test and Yelp separately create score and decision rows. Use `precision_score`, `recall_score`, `f1_score` with pos_label=0 and confusion matrix labels=[0,1]; label axes. No mixing external-domain results into tuning.
+5. Export two-domain metrics, confusion matrices and error analysis; explain how many missed negatives versus false review alerts, and why neutral/live prevalence is unknown.
+
+**Stop-and-check:** Both input files parse into text and binary labels, the negative label is verified as 0, and class counts per source are written down.
+
+[Dedicated walkthrough](PRACTICAL_WALKTHROUGH.md).
+
 ## Day 1–2 — Discovery
 
 Read files with tab delimiter; normalize only for duplicate detection; group identical normalized texts, remove/flag conflicting labels. Hold Yelp as distinct domain and remove identical cross-domain overlaps explicitly.

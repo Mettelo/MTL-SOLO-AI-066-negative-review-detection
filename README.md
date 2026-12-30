@@ -17,6 +17,12 @@ You will deliver a focused, reproducible prototype or analysis, not a production
 1. **[UCI Sentiment Labelled Sentences](https://archive.ics.uci.edu/dataset/331/sentiment%2Blabelled%2Bsentences)** — Select Download (82.2 KB) and extract sentiment labelled sentences/amazon_cells_labelled.txt and yelp_labelled.txt; tab-separated text and score, 0 negative, 1 positive. Read readme.txt.
    - Rights: CC BY 4.0 per UCI; cite Dimitrios Kotzias, DOI 10.24432/C57604; no raw review republication needed.
 
+### Direct access and exact file selection
+
+- **[UCI Sentiment Labelled Sentences ZIP](https://archive.ics.uci.edu/static/public/331/sentiment%2Blabelled%2Bsentences.zip)** — Extract amazon_cells_labelled.txt and yelp_labelled.txt; do not mix IMDb.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.
+
 **What to look for:** Text, sentiment 0/1, source domain, generated stable ID/hash, split, predicted negative class/probability.
 
 **Scope:** UCI Sentiment Labelled Sentences: Amazon product reviews for grouped stratified train/validation/test; Yelp held out as external domain; exclude IMDb for core; no neutral labels in dataset.
@@ -38,6 +44,10 @@ Keep original files locally, document exact acquisition details and confirm righ
 3. **Build and analyse:** Choose negative-class threshold on validation; optimize for recall while reporting precision. Freeze pipeline and classify Amazon test and Yelp external separately.
 4. **Evaluate and validate:** Compute negative precision, recall, F1, recall difference and confusion matrices; report cohort sizes and review five errors including cross-domain cases.
 5. **Recommend and hand over:** Recommend a review queue, not automated complaints resolution. Explain selected dataset is balanced, non-neutral, dated and not live prevalence.
+
+**Recommended path:** Default: Amazon labelled sentences for 60/20/20 supervised split; Yelp external-only. Negative label = 0.
+
+For exact software actions and first working example, follow the [Practical implementation walkthrough](project/PRACTICAL_WALKTHROUGH.md). **First successful checkpoint:** Both input files parse into text and binary labels, the negative label is verified as 0, and class counts per source are written down.
 
 **Tools:** Python, pandas, scikit-learn, matplotlib; no paid API.
 

@@ -9,3 +9,10 @@ Publisher-listed sources reviewed 30 December 2026. Actual access and rights at 
 Scope: UCI Sentiment Labelled Sentences: Amazon product reviews for grouped stratified train/validation/test; Yelp held out as external domain; exclude IMDb for core; no neutral labels in dataset.
 
 Original data is not Mettelo-owned. Mettelo and participants must satisfy attribution, applicable share-alike and any third-party terms; avoid posting raw files unless cleared. Record actual version/hash in manifest.
+
+
+### Direct access and exact file selection
+
+- **[UCI Sentiment Labelled Sentences ZIP](https://archive.ics.uci.edu/static/public/331/sentiment%2Blabelled%2Bsentences.zip)** — Extract amazon_cells_labelled.txt and yelp_labelled.txt; do not mix IMDb.
+
+The direct file URLs above are publisher-listed links; some binary endpoints cannot be opened by the review crawler. If a link changes or a download fails, use the original publisher landing page and the indicated release/file name (do not silently substitute a different vintage). Record actual download, hash and licence. For interactive geographic downloads use the named catalogue or exact title; no raw data is bundled.

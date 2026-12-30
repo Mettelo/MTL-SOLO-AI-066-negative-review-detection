@@ -16,3 +16,8 @@ config/splits.csv: id,source,split,text_hash; evaluation/predictions.csv: id,dom
 
 ## Clean rerun and recovery
 Re-run from frozen input using documented commands. Missing inputs or schema changes must fail visibly; log exception, fix and retest. Never silently replace data or tune on final test labels. Record actual execution time and any blockers.
+
+
+## Recommended actual implementation route
+
+Follow [practical walkthrough](PRACTICAL_WALKTHROUGH.md) for precise tool steps, inspection commands and checkpoints.
